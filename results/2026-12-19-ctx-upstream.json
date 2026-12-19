@@ -1,0 +1,234 @@
+{
+  "label": "glimmer-old",
+  "run_id": "glimmer-old-1797703888",
+  "timestamp": "2026-12-19T18:11:28+0000",
+  "model": "muse-glimmer-1.5",
+  "model_path": "/models/model",
+  "build": "development (e9410e0-dirty)",
+  "n_ctx": 32768,
+  "slots": 1,
+  "settings": {
+    "temperature": 0.0,
+    "thinking": false,
+    "short_tokens": 512,
+    "depth_tokens": 128
+  },
+  "mem_start": {
+    "MemFree_mib": 36168,
+    "MemAvailable_mib": 55259,
+    "SwapFree_mib": 8190
+  },
+  "short": {},
+  "depth": [
+    {
+      "target_tokens": 2048,
+      "mem_before": {
+        "MemFree_mib": 36161,
+        "MemAvailable_mib": 55252,
+        "SwapFree_mib": 8190
+      },
+      "runs": {
+        "code": {
+          "prompt_tokens": 2022,
+          "cached_tokens": 0,
+          "prefilled_tokens": 2022,
+          "completion_tokens": 128,
+          "client_ttft_s": 6.525,
+          "client_total_s": 8.624,
+          "client_pp_tok_s": 309.9,
+          "client_tg_tok_s": 60.5,
+          "server_ttft_ms": 5707.4,
+          "server_queue_ms": 3.1,
+          "server_prefill_ms": 5594.1,
+          "server_pp_tok_s": 361.4,
+          "server_tg_tok_s": 42.3,
+          "server_decode_ms": 3025.7,
+          "draft_accept_pct": 42.2,
+          "exec_width": 1,
+          "plan": "serial-c1",
+          "cache_hit": false,
+          "cache_miss_reason": "no_checkpoint",
+          "finish": "length",
+          "sha256": "e226bc3ec2530d88",
+          "preview": "```python\\n\"\"\"\\nThread-safe LRU cache with TTL expiration.\\n\\nImplementation uses:\\n  * A dictionary mapp",
+          "tail": "on\\n    and O(1) eviction of the least-recently-used entry.\\n  * A threading.RLock",
+          "telemetry": {
+            "sclk_median_mhz": 2509,
+            "sclk_min_mhz": 2455,
+            "sclk_max_mhz": 2620,
+            "ppt_median_w": 120.6,
+            "ppt_max_w": 122.2,
+            "temp_max_c": 95.0,
+            "compact_stall_delta": 0
+          },
+          "role": "cold"
+        }
+      },
+      "mem_after": {
+        "MemFree_mib": 36155,
+        "MemAvailable_mib": 55246,
+        "SwapFree_mib": 8190
+      }
+    },
+    {
+      "target_tokens": 8192,
+      "mem_before": {
+        "MemFree_mib": 36155,
+        "MemAvailable_mib": 55246,
+        "SwapFree_mib": 8190
+      },
+      "runs": {
+        "code": {
+          "prompt_tokens": 8139,
+          "cached_tokens": 0,
+          "prefilled_tokens": 8139,
+          "completion_tokens": 128,
+          "client_ttft_s": 27.275,
+          "client_total_s": 29.365,
+          "client_pp_tok_s": 298.4,
+          "client_tg_tok_s": 60.77,
+          "server_ttft_ms": 26496.3,
+          "server_queue_ms": 15.4,
+          "server_prefill_ms": 26365.2,
+          "server_pp_tok_s": 308.7,
+          "server_tg_tok_s": 42.91,
+          "server_decode_ms": 2982.9,
+          "draft_accept_pct": 48.5,
+          "exec_width": 1,
+          "plan": "serial-c1",
+          "cache_hit": false,
+          "cache_miss_reason": "no_checkpoint",
+          "finish": "length",
+          "sha256": "4c14fa872c2c1be7",
+          "preview": "```python\\n\"\"\"\\nThread-safe LRU cache with TTL expiration.\\n\\nImplementation uses:\\n  * a dictionary mapp",
+          "tail": "east-recently-used (LRU) for O(1) promotion and eviction.\\n\\nAll public operations",
+          "telemetry": {
+            "sclk_median_mhz": 2455,
+            "sclk_min_mhz": 2441,
+            "sclk_max_mhz": 2614,
+            "ppt_median_w": 119.9,
+            "ppt_max_w": 121.5,
+            "temp_max_c": 95.0,
+            "compact_stall_delta": 0
+          },
+          "role": "cold"
+        }
+      },
+      "mem_after": {
+        "MemFree_mib": 36154,
+        "MemAvailable_mib": 55245,
+        "SwapFree_mib": 8190
+      }
+    },
+    {
+      "target_tokens": 16384,
+      "mem_before": {
+        "MemFree_mib": 36154,
+        "MemAvailable_mib": 55245,
+        "SwapFree_mib": 8190
+      },
+      "runs": {
+        "code": {
+          "prompt_tokens": 16451,
+          "cached_tokens": 0,
+          "prefilled_tokens": 16451,
+          "completion_tokens": 128,
+          "client_ttft_s": 62.288,
+          "client_total_s": 63.177,
+          "client_pp_tok_s": 264.1,
+          "client_tg_tok_s": 142.75,
+          "server_ttft_ms": 58758.4,
+          "server_queue_ms": 18.9,
+          "server_prefill_ms": 58610.6,
+          "server_pp_tok_s": 280.7,
+          "server_tg_tok_s": 28.16,
+          "server_decode_ms": 4546.2,
+          "draft_accept_pct": 32.8,
+          "exec_width": 1,
+          "plan": "serial-c1",
+          "cache_hit": false,
+          "cache_miss_reason": "no_checkpoint",
+          "finish": "length",
+          "sha256": "274a66ff9e4b5e30",
+          "preview": "```python\\n\"\"\"\\nThread-safe LRU cache with TTL expiration.\\n\\nImplementation uses:\\n- A dictionary mappin",
+          "tail": "TTL expiration.\\n\\nImplementation uses:\\n- A dictionary mapping keys to nodes for O",
+          "telemetry": {
+            "sclk_median_mhz": 2453,
+            "sclk_min_mhz": 2417,
+            "sclk_max_mhz": 2679,
+            "ppt_median_w": 120.2,
+            "ppt_max_w": 120.9,
+            "temp_max_c": 96.0,
+            "compact_stall_delta": 0
+          },
+          "role": "cold"
+        }
+      },
+      "mem_after": {
+        "MemFree_mib": 36148,
+        "MemAvailable_mib": 55239,
+        "SwapFree_mib": 8190
+      }
+    },
+    {
+      "target_tokens": 28672,
+      "mem_before": {
+        "MemFree_mib": 36148,
+        "MemAvailable_mib": 55239,
+        "SwapFree_mib": 8190
+      },
+      "runs": {
+        "code": {
+          "prompt_tokens": 28689,
+          "cached_tokens": 0,
+          "prefilled_tokens": 28689,
+          "completion_tokens": 128,
+          "client_ttft_s": 116.376,
+          "client_total_s": 119.052,
+          "client_pp_tok_s": 246.5,
+          "client_tg_tok_s": 47.48,
+          "server_ttft_ms": 115504.7,
+          "server_queue_ms": 24.6,
+          "server_prefill_ms": 115332.3,
+          "server_pp_tok_s": 248.8,
+          "server_tg_tok_s": 34.66,
+          "server_decode_ms": 3693.2,
+          "draft_accept_pct": 52.9,
+          "exec_width": 1,
+          "plan": "serial-c1",
+          "cache_hit": false,
+          "cache_miss_reason": "no_checkpoint",
+          "finish": "length",
+          "sha256": "a33244deadf877aa",
+          "preview": "```python\\n\"\"\"\\nThread-safe LRU cache with TTL expiration.\\n\\nImplementation details:\\n- A dictionary map",
+          "tail": "recently used (LRU) entry.\\n- Each node stores an absolute expiration timestamp (",
+          "telemetry": {
+            "sclk_median_mhz": 2441,
+            "sclk_min_mhz": 2379,
+            "sclk_max_mhz": 2706,
+            "ppt_median_w": 120.2,
+            "ppt_max_w": 121.1,
+            "temp_max_c": 98.0,
+            "compact_stall_delta": 0
+          },
+          "role": "cold"
+        }
+      },
+      "mem_after": {
+        "MemFree_mib": 36141,
+        "MemAvailable_mib": 55232,
+        "SwapFree_mib": 8190
+      }
+    }
+  ],
+  "corpus": {
+    "root": "ext",
+    "dirs": []
+  },
+  "template_overhead_tokens": 152,
+  "mem_end": {
+    "MemFree_mib": 36141,
+    "MemAvailable_mib": 55232,
+    "SwapFree_mib": 8190
+  }
+}

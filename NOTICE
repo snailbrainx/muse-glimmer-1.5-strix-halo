@@ -1,0 +1,31 @@
+muse-glimmer-1.5-strix-halo
+Copyright 2026 snailbrainx
+
+This repository builds gufo (https://github.com/gufo-org/gufo, Copyright (c) 2026
+gufo contributors, MIT License) at commit e9410e0c75839786e7c9e194cc5f345b473b94ec
+together with a patched copy of mecattaf/muse-glimmer-gufo-extension
+(https://github.com/mecattaf/muse-glimmer-gufo-extension, Copyright (c) 2026
+mecattaf, MIT License) at commit 0d2c869a340f5b42c1cb808a8da3defaa659b69a.
+
+patches/muse-glimmer-strix-halo.diff applies to muse-glimmer-gufo-extension commit
+0d2c869a340f5b42c1cb808a8da3defaa659b69a and includes:
+
+  - Vendored blocked W8A8 prefill helpers from gufo commit
+    e9410e0c75839786e7c9e194cc5f345b473b94ec (MIT License) under
+    third_party/gufo-qwen-kernels/prefill_quant*.{hpp,hip}, plus the regeneration
+    script tools/strix/vendor_prefill_kernel.py.
+  - Changes made for this repository (MIT License):
+    - Wave64 packed-LDS blocked W4A8 prefill GEMM (w4a8_blocked.{hpp,hip},
+      w4a8_blocked_wave64.hip), grouped multi-matrix dispatch (Q+gate+K+V and
+      FFN gate+up), BF16 FFN gate/up intermediate, and fused single-pass
+      quantizers (QuantizeRows, QuantizeNormRows, QuantizeSwiGluRowsBf16,
+      QuantizeSigmoidRows, PostNormAddQuantize).
+    - Wave32 FP16 WMMA prefill FlashAttention with fused output sigmoid gating
+      (WmmaPrefillAttention128), split-KV decode threshold extension for DFlash-2
+      verify batches (rows <= 16), register-cached FP32 RmsNormKernel, and Wave32
+      FP32 HeadRmsNorm / PrepareHeads128.
+    - Full W4A8 acceleration for DFlash-2 drafter prefill, blocks, and head,
+      in-place kW4A8 repacking of the shared lm_head (output.weight), single-pass
+      vectorized BF16 dynamic convolution projection, target FFN ProjectPair with
+      32-wave dispatch for rows 9..16, and recalibrated DFlash-2 adaptive
+      verification cost table (draft_verify::kCosts).

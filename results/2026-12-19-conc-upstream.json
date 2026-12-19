@@ -1,0 +1,189 @@
+{
+  "label": "glimmer-old",
+  "run_id": "glimmer-old-1797703863",
+  "model": "muse-glimmer-1.5",
+  "model_path": "/models/model",
+  "slots": 1,
+  "max_tokens": 384,
+  "mem_start": {
+    "MemFree_mib": 36153,
+    "MemAvailable_mib": 55241,
+    "SwapFree_mib": 8190
+  },
+  "batches": [
+    {
+      "users": 1,
+      "regime": "lists",
+      "errors": [],
+      "wall_s": 4.309,
+      "total_tokens": 384,
+      "agg_tok_s": 89.1,
+      "sum_user_tg_tok_s": 110.9,
+      "mean_user_tg_tok_s": 110.9,
+      "min_user_tg_tok_s": 110.9,
+      "mean_ttft_s": 0.854,
+      "max_ttft_s": 0.854,
+      "max_queue_ms": 1.0,
+      "exec_widths": [
+        1
+      ],
+      "plans": [
+        "serial-c1"
+      ],
+      "mean_accept_pct": 90.3,
+      "runs": [
+        {
+          "prompt_tokens": 186,
+          "cached_tokens": 0,
+          "prefilled_tokens": 186,
+          "completion_tokens": 384,
+          "client_ttft_s": 0.854,
+          "client_total_s": 4.308,
+          "client_pp_tok_s": 217.9,
+          "client_tg_tok_s": 110.87,
+          "server_ttft_ms": 248.1,
+          "server_queue_ms": 1.0,
+          "server_prefill_ms": 157.1,
+          "server_pp_tok_s": 1184.0,
+          "server_tg_tok_s": 92.56,
+          "server_decode_ms": 4148.4,
+          "draft_accept_pct": 90.3,
+          "exec_width": 1,
+          "plan": "serial-c1",
+          "cache_hit": false,
+          "cache_miss_reason": "no_checkpoint",
+          "finish": "length",
+          "sha256": "69751238ac365997",
+          "preview": "1\\n2\\n3\\n4\\n5\\n6\\n7\\n8\\n9\\n10\\n11\\n12\\n13\\n14\\n15\\n16\\n17\\n18\\n19\\n20\\n21\\n22\\n23\\n24\\n25\\n26\\n27\\n28\\n29\\n30\\n31\\n32\\n33\\n34\\n35\\n36\\n3",
+          "tail": "\\n156\\n157\\n158\\n159\\n160\\n161\\n162\\n163\\n164\\n165\\n166\\n167\\n168\\n169\\n170\\n171\\n172\\n173\\n174\\n175",
+          "end_t": 572856.370192064
+        }
+      ],
+      "telemetry": {
+        "sclk_median_mhz": 2743,
+        "sclk_min_mhz": 2419,
+        "sclk_max_mhz": 2809,
+        "ppt_median_w": 155.9,
+        "ppt_max_w": 159.2,
+        "temp_max_c": 95.0,
+        "compact_stall_delta": 0
+      }
+    },
+    {
+      "users": 1,
+      "regime": "code",
+      "errors": [],
+      "wall_s": 6.264,
+      "total_tokens": 384,
+      "agg_tok_s": 61.3,
+      "sum_user_tg_tok_s": 69.9,
+      "mean_user_tg_tok_s": 69.9,
+      "min_user_tg_tok_s": 69.9,
+      "mean_ttft_s": 0.783,
+      "max_ttft_s": 0.783,
+      "max_queue_ms": 0.7,
+      "exec_widths": [
+        1
+      ],
+      "plans": [
+        "serial-c1"
+      ],
+      "mean_accept_pct": 57.4,
+      "runs": [
+        {
+          "prompt_tokens": 216,
+          "cached_tokens": 0,
+          "prefilled_tokens": 216,
+          "completion_tokens": 384,
+          "client_ttft_s": 0.783,
+          "client_total_s": 6.263,
+          "client_pp_tok_s": 275.7,
+          "client_tg_tok_s": 69.9,
+          "server_ttft_ms": 258.4,
+          "server_queue_ms": 0.7,
+          "server_prefill_ms": 167.7,
+          "server_pp_tok_s": 1288.0,
+          "server_tg_tok_s": 63.02,
+          "server_decode_ms": 6093.2,
+          "draft_accept_pct": 57.4,
+          "exec_width": 1,
+          "plan": "serial-c1",
+          "cache_hit": false,
+          "cache_miss_reason": "no_checkpoint",
+          "finish": "length",
+          "sha256": "aeee84e3b9e6e65c",
+          "preview": "```python\\n\"\"\"\\nThread-safe LRU Cache with TTL expiration.\\n\\nImplementation uses:\\n- A dictionary mappin",
+          "tail": "\"\"\"Return True if this node has expired.\"\"\"\\n        if self.expires_at is None:\\n",
+          "end_t": 572862.635360174
+        }
+      ],
+      "telemetry": {
+        "sclk_median_mhz": 2795,
+        "sclk_min_mhz": 2787,
+        "sclk_max_mhz": 2844,
+        "ppt_median_w": 153.8,
+        "ppt_max_w": 159.2,
+        "temp_max_c": 98.0,
+        "compact_stall_delta": 0
+      }
+    },
+    {
+      "users": 1,
+      "regime": "prose",
+      "errors": [],
+      "wall_s": 12.778,
+      "total_tokens": 384,
+      "agg_tok_s": 30.1,
+      "sum_user_tg_tok_s": 33.7,
+      "mean_user_tg_tok_s": 33.7,
+      "min_user_tg_tok_s": 33.7,
+      "mean_ttft_s": 1.401,
+      "max_ttft_s": 1.401,
+      "max_queue_ms": 0.9,
+      "exec_widths": [
+        1
+      ],
+      "plans": [
+        "serial-c1"
+      ],
+      "mean_accept_pct": 21.3,
+      "runs": [
+        {
+          "prompt_tokens": 220,
+          "cached_tokens": 0,
+          "prefilled_tokens": 220,
+          "completion_tokens": 384,
+          "client_ttft_s": 1.401,
+          "client_total_s": 12.778,
+          "client_pp_tok_s": 157.1,
+          "client_tg_tok_s": 33.67,
+          "server_ttft_ms": 261.9,
+          "server_queue_ms": 0.9,
+          "server_prefill_ms": 169.5,
+          "server_pp_tok_s": 1298.0,
+          "server_tg_tok_s": 30.47,
+          "server_decode_ms": 12604.3,
+          "draft_accept_pct": 21.3,
+          "exec_width": 1,
+          "plan": "serial-c1",
+          "cache_hit": false,
+          "cache_miss_reason": "no_checkpoint",
+          "finish": "length",
+          "sha256": "9195c560e7fd54d3",
+          "preview": "A hash map is a data structure designed to answer a deceptively simple question as quickly as possib",
+          "tail": "tegy is separate chaining, in which each bucket does not hold a single entry but",
+          "end_t": 572875.415355499
+        }
+      ],
+      "telemetry": {
+        "sclk_median_mhz": 2771,
+        "sclk_min_mhz": 2741,
+        "sclk_max_mhz": 2791,
+        "ppt_median_w": 140.0,
+        "ppt_max_w": 140.3,
+        "temp_max_c": 99.0,
+        "compact_stall_delta": 0
+      }
+    }
+  ]
+}
