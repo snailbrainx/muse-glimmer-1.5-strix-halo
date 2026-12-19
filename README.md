@@ -4,36 +4,38 @@ Patched [gufo](https://github.com/gufo-org/gufo) + [muse-glimmer-gufo-extension]
 
 Keeps Meta's exact 4-bit QAT weights resident in ~17.8 GB (plus ~2.6 GB for the DFlash-2 drafter and 32k FP16 KV caches; ~20.4 GB total device memory) with zero extra weight copies. Compared to upstream `muse-glimmer-gufo-extension` (`0d2c869a`, `--muse-w4a8 --muse-draft-max 8`):
 
-- **Cold prefill (`code` corpus):** **727 tok/s** at 2k (`3.56 s` TTFT vs `6.53 s`, **2.01x**), **667 tok/s** at 8k (`12.92 s` vs `27.27 s`, **2.16x**; **707 tok/s** unthrottled in `q4_probe`), **634 tok/s** at 16k (`26.97 s` vs `62.29 s`, **2.26x**), and **599 tok/s** at 28.8k (`48.51 s` vs `116.38 s`, **2.41x** / **-67.9 s**).
-- **Single-user decode (`max_tokens=384`, default `DRAFT_MAX=15, ADAPTIVE=1`):** **155 tok/s** server (**203 tok/s** streaming, `145.7` whole-request) on lists (upstream `92.6 / 110.9`), **64 tok/s** server (**69 tok/s** streaming) on code, and **35 tok/s** server (**51 tok/s** streaming) on prose (upstream `30.5 / 33.7`), with long-context server decode rising to **39–50 tok/s** across 2k–28.8k context.
+- **Cold prefill (server `prefill_ms`, `code` corpus):** **673 tok/s** net new tokens at 2k (`2.87 s` server TTFT vs `5.71 s`, **2.01x**), **654 tok/s** at 8k (`12.37 s` vs `26.50 s`, **2.16x**; **699–707 tok/s** in standalone 0-reuse `q4_probe` at ~155 W), **628 tok/s** at 16k (`26.43 s` vs `58.76 s`, **2.26x**), and **596 tok/s** at 28.8k (`47.99 s` vs `115.50 s`, **2.41x** / **-67.5 s**).
+- **Single-user decode (`server_tg_tok_s` / whole-request `agg`, `max_tokens=384`, `DRAFT_MAX=15, ADAPTIVE=1`):** **155.1 tok/s** (`145.7` whole-request) on lists (upstream `92.6` / `89.1`), **64.1 tok/s** (`62.4` whole-request) on code (upstream `63.0` / `61.3`), and **34.7 tok/s** (`34.2` whole-request) on prose (upstream `30.5` / `30.1`), with long-context decode at **39.1–50.3 tok/s** across 2k–28.8k context.
 - **DFlash-2 round latency:** **79.9–85.2 ms/round** across proposal widths 3–15 (down from `100.9–115.9 ms`), sustaining **220–239 GB/s** end-to-end across the 18.5 GB target + drafter weight footprint.
 
 Tested on Ryzen AI Max+ 395 / Radeon 8060S (128 GB LPDDR5X-8000, `gfx1151`), Ubuntu 26.04, ~120–158 W PPT.
 
 ## Benchmarks
 
-19 Dec 2026 (`--sessions 1`, `--muse-ctx 32768`, `--muse-w4a8`). Raw JSON in `results/` (`tools/bench_conc.py`, `tools/bench_ctx.py`, `tools/eval_quality.py`).
+19 Dec 2026 (`--sessions 1`, `--muse-ctx 32768`, `--muse-w4a8`, `temperature=0.0`, `reasoning_effort=low`). Raw JSON in `results/` (`tools/bench_conc.py`, `tools/bench_ctx.py`, `tools/eval_quality.py`).
+
+All tables below use **server-measured timings** (`server_ttft_ms`, `server_prefill_ms`, `server_tg_tok_s`) and whole-request `agg_tok_s` (`completion_tokens / wall_s`). The archived JSONs were recorded before `tools/bench_ctx.py` was fixed to count `reasoning_content` deltas toward `t_first`, so their `client_ttft_s` / `client_tg_tok_s` fields included reasoning time in TTFT and overstated streaming decode; `server_tg_tok_s` and `agg_tok_s` reflect true token generation speed across all emitted tokens (reasoning + content).
 
 ### Cold Prefill & Long-Context Decode (`code` corpus, `max_tokens=128`)
 
-| Context | Upstream `0d2c869a` TTFT / `pp` | **Patched TTFT / `pp`** | **Prefill Speedup** | Upstream `tg` (srv) | **Patched `tg` (srv)** |
+| Context (new / total prompt tok) | Upstream `0d2c869a` srv TTFT / `pp` | **Patched srv TTFT / `pp`** | **Prefill Speedup** | Upstream `tg` (srv) | **Patched `tg` (srv)** |
 |---|---:|---:|---:|---:|---:|
-| **2k** (~2,015 tok) | `6.53 s` (`361.4 t/s`) | **`3.56 s` (`727.3 t/s`)** | **2.01x** | `42.3 t/s` | **`50.3 t/s`** |
-| **8k** (~8,150 tok) | `27.27 s` (`308.7 t/s`) | **`12.92 s` (`666.8 t/s`)** | **2.16x** | `42.9 t/s` | **`48.5 t/s`** |
-| **16k** (~16,550 tok) | `62.29 s` (`280.7 t/s`) | **`26.97 s` (`633.6 t/s`)** | **2.26x** | `28.2 t/s` | **`47.1 t/s`** |
-| **28.8k** (~28,650 tok) | `116.38 s` (`248.8 t/s`) | **`48.51 s` (`599.0 t/s`)** | **2.41x** | `34.7 t/s` | **`39.1 t/s`** |
+| **2k** (1,858 / 2,009) | `5.71 s` (`334.5 t/s` net; `361.4` total) | **`2.87 s` (`672.6 t/s` net; `727.3` total)** | **2.01x** | `42.3 t/s` | **`50.3 t/s`** |
+| **8k** (8,005 / 8,164) | `26.50 s` (`302.7 t/s` net; `308.7` total) | **`12.37 s` (`653.8 t/s` net; `666.8` total)** | **2.16x** | `42.9 t/s` | **`48.5 t/s`** |
+| **16k** (16,486 / 16,645) | `58.76 s` (`278.0 t/s` net; `280.7` total) | **`26.43 s` (`627.5 t/s` net; `633.6` total)** | **2.26x** | `28.2 t/s` | **`47.1 t/s`** |
+| **28.8k** (28,464 / 28,623) | `115.50 s` (`247.4 t/s` net; `248.8` total) | **`47.99 s` (`595.7 t/s` net; `599.0` total)** | **2.41x** | `34.7 t/s` | **`39.1 t/s`** |
 
-During the 16k and 28.8k sweeps, sustained die temperature reached 98–99 °C and PPT throttled from ~140 W (~2.73 GHz) to ~120 W (~2.63 GHz). On standalone `muse_glimmer_q4_probe` (8,192 tokens, ~155 W / ~2.85 GHz), prefill reaches **699 tok/s** (`CHUNK=1024`) and **707 tok/s** (`CHUNK=2048`).
+In the HTTP depth sweep, ~151–159 leading chat-template tokens are reused from the session's prior prompt; "net" divides newly appended tokens by `server_prefill_ms`, while "total" is gufo's reported `prompt_tokens / server_prefill_ms`. During the 16k and 28.8k sweeps, sustained die temperature reached 98–99 °C and PPT throttled from ~140 W (~2.73 GHz) to ~120 W (~2.63 GHz). On standalone zero-reuse `muse_glimmer_q4_probe` (~155 W / ~2.85 GHz), prefill reaches **721.5 tok/s** at 1,900 tokens (`2.633 s`) and **698.8 tok/s** (`CHUNK=1024`) / **707.0 tok/s** (`CHUNK=2048`) at 8,192 tokens.
 
 ### Short-Context Decode (`bench_conc.py`, 1 user, `max_tokens=384`)
 
-| Regime | Upstream (`DRAFT_MAX=8`) agg / srv / stream | **Patched (`DRAFT_MAX=15, ADAPTIVE=1`) agg / srv / stream** | Draft Accept (patched) |
+| Regime | Upstream (`DRAFT_MAX=8`) srv `tg` / whole-req `agg` | **Patched (`DRAFT_MAX=15, ADAPTIVE=1`) srv `tg` / whole-req `agg`** | Draft Accept (up → patched) |
 |---|---:|---:|---:|
-| **Lists** | `89.1` / `92.6` / `110.9 t/s` | **`145.7` / `155.1` / `203.4 t/s`** | `83.9%` |
-| **Code** | `61.3` / `63.0` / `69.9 t/s` | **`62.4` / `64.1` / `68.8 t/s`** *(up to `71.8 / 80.6` at `40.9%` acc)* | `38.7%` |
-| **Prose** | `30.1` / `30.5` / `33.7 t/s` | **`34.2` / `34.7` / `51.3 t/s`** | `19.8%` |
+| **Lists** | `92.6` / `89.1 t/s` | **`155.1` / `145.7 t/s`** | `90.3%` → `83.9%` |
+| **Code** | `63.0` / `61.3 t/s` | **`64.1` / `62.4 t/s`** | `57.4%` → `38.7%` |
+| **Prose** | `30.5` / `30.1 t/s` | **`34.7` / `34.2 t/s`** | `21.3%` → `19.8%` |
 
-Note: `bench_conc.py` samples with non-zero temperature, so acceptance rates on `code` and `prose` vary slightly between runs; deterministic greedy round timings (`muse_glimmer_gpu_dflash_test --bench --w4a8 --profile`) measure **79.9 / 80.3 / 81.5 / 82.9 / 85.2 ms/round** for proposal widths `3 / 4 / 7 / 8 / 15` (with **0/256** token mismatches against greedy non-speculative decoding).
+Note: `bench_conc.py` prepends a per-run cache-bust tag to each prompt (`temperature=0.0`), so exact code/prose trajectories and acceptance vary modestly between runs; higher `DRAFT_MAX` lowers percentage acceptance because more tail tokens are proposed per round. On fixed greedy fixtures (`muse_glimmer_gpu_dflash_test --bench --w4a8 --profile`), wall time per speculative round measures **79.9 / 80.3 / 81.5 / 82.9 / 85.2 ms/round** for proposal widths `3 / 4 / 7 / 8 / 15` (with **0/256** token mismatches against greedy non-speculative decoding).
 
 ## Quick Start
 

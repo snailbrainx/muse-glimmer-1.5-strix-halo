@@ -162,12 +162,15 @@ def stream_chat(base_url: str, model: str, prompt: str, max_tokens: int, timeout
                 usage = obj["usage"]
             for ch in obj.get("choices") or []:
                 finish = ch.get("finish_reason") or finish
-                c = (ch.get("delta") or {}).get("content") or ""
-                if c:
+                delta = ch.get("delta") or {}
+                c = delta.get("content") or ""
+                rc = delta.get("reasoning_content") or ""
+                if c or rc:
                     now = time.perf_counter()
                     t_first = t_first or now
                     t_last = now
-                    text.append(c)
+                    if c:
+                        text.append(c)
     t_end = time.perf_counter()
     out = "".join(text)
     g = usage.get("gufo") or {}
